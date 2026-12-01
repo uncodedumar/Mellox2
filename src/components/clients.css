@@ -1,0 +1,30 @@
+/* "Trusted by": a small label over a borderless logo strip that fades out at both edges. Light, quiet, no boxes. */
+.cl { padding: 8px 0 clamp(40px, 5vw, 72px); text-align: center; }
+.cl-label { font-size: 15px; font-weight: 500; letter-spacing: 0.02em; color: rgb(var(--mx-w) / 0.55); }
+
+.cl-rows { margin-top: 26px; }
+.cl-marquee { overflow: hidden; width: min(100%, 880px); margin-inline: auto; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%); }
+.cl-track { display: flex; width: max-content; animation: cl-left 60s linear infinite; will-change: transform; }
+.cl-marquee:hover .cl-track { animation-play-state: paused; }
+.cl-row { display: flex; flex-shrink: 0; margin: 0; padding: 0; list-style: none; }
+
+.cl-cell { display: grid; place-items: center; flex: none; width: 128px; height: 56px; }
+.cl-cell img { display: block; max-width: 46px; max-height: 44px !important; width: auto; height: auto; object-fit: contain; filter: brightness(0.3) contrast(1.15); opacity: 1; transition: transform 0.25s ease; }
+.cl-cell:hover img { transform: scale(1.06); }
+
+@keyframes cl-left { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+
+/* Dark theme: the grey logos are already pale */
+:root:not([data-theme="light"]) .cl-cell img { filter: none; opacity: 0.6; }
+
+/* Touch devices and reduced motion: no marquee, a centred wrapped row (mirrors STATIC_MOTION_QUERY in lib/motion.ts) */
+@media (prefers-reduced-motion: reduce), (pointer: coarse), (hover: none) {
+  .cl-marquee { -webkit-mask-image: none; mask-image: none; }
+  .cl-track { display: block; width: auto; animation: none; }
+  .cl-row[aria-hidden="true"]:not(:first-child) { display: none; }
+  .cl-row { flex-wrap: wrap; justify-content: center; gap: 8px 4px; padding-inline: 16px; }
+  .cl-cell { width: 96px; }
+}
+
+/* the client marks that we have in full colour are shown as they are */
+.cl-cell.is-color img { filter: none; opacity: 1; }
