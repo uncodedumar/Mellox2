@@ -1,5 +1,5 @@
 /* The four brains. Mellox palette: ink #0d1114, deep green #14532d, lime #cbe960. Each brain brings its own colour (--c). */
-.fb { --fb-ink: #0d1114; --fb-mut: rgb(13 17 20 / 0.6); padding: clamp(56px, 8vw, 110px) 20px clamp(64px, 9vw, 120px); background: linear-gradient(180deg, #ffffff 0, #f6faea 100%); color: var(--fb-ink); }
+.fb { --fb-ink: #0d1114; --fb-mut: rgb(13 17 20 / 0.6); padding: clamp(56px, 8vw, 110px) 20px clamp(64px, 9vw, 120px); background: linear-gradient(180deg, #ffffff 0, #f1f7f3 100%); color: var(--fb-ink); }
 
 .fb-head { max-width: 46rem; margin: 0 auto; text-align: center; }
 .fb-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 99px; font-size: 14px; font-weight: 600; background: rgb(255 255 255 / 0.85); box-shadow: 0 0 0 1px rgb(20 83 45 / 0.12); }
@@ -11,7 +11,7 @@
 @media (max-width: 900px) { .fb-grid { grid-template-columns: 1fr; } }
 
 /* the screen: a soft gradient frame, the real app screen bleeding off the right and bottom edges */
-.fb-panel { position: relative; overflow: hidden; aspect-ratio: 1.22; border-radius: 28px; background: linear-gradient(160deg, #eef6cf 0%, #e3f4e6 55%, #d6f0e2 100%); box-shadow: 0 30px 60px -36px rgb(13 17 20 / 0.4), 0 0 0 1px rgb(20 83 45 / 0.08); }
+.fb-panel { position: relative; overflow: hidden; aspect-ratio: 1.22; border-radius: 28px; background: linear-gradient(160deg, #e8f4ec 0%, #e3f4e6 55%, #d6f0e2 100%); box-shadow: 0 30px 60px -36px rgb(13 17 20 / 0.4), 0 0 0 1px rgb(20 83 45 / 0.08); }
 .fb-glow { position: absolute; inset: -20% -10% auto auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 40%, transparent), transparent); filter: blur(30px); opacity: 0.7; transition: background 0.6s ease; }
 .fb-win { position: absolute; left: 7%; top: 8%; width: 93%; bottom: 0; opacity: 0; transform: translateY(14px) scale(0.985); transform-origin: 0 0; transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
 .fb-win.is-on { opacity: 1; transform: none; pointer-events: auto; }

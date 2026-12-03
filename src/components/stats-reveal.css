@@ -5,7 +5,7 @@
 .st-pin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 640px; margin: 0 auto; }
 .st-head { grid-column: 1 / -1; text-align: center; margin-bottom: 14px; }
 
-.st-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 99px; font-size: 14px; font-weight: 600; background: #f1f5ea; box-shadow: 0 0 0 1px rgb(20 83 45 / 0.1); }
+.st-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 99px; font-size: 14px; font-weight: 600; background: #edf5f0; box-shadow: 0 0 0 1px rgb(20 83 45 / 0.1); }
 .st-pill svg { color: #14532d; }
 .st h2 { margin: 22px 0 0; font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 600; line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance; }
 .st-head p { max-width: 30rem; margin: 16px auto 0; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.55; color: var(--mut); }
@@ -17,7 +17,7 @@
 .st-bottom b { display: block; font-size: clamp(2rem, 3.6vw, 3.2rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .st-bottom p { margin: 10px 0 0; font-size: clamp(12px, 1vw, 14.5px); line-height: 1.4; opacity: 0.8; }
 
-.st-card.is-light { --st-bg: #f6f8f3; background: #f6f8f3; box-shadow: 0 0 0 1px rgb(20 83 45 / 0.08); }
+.st-card.is-light { --st-bg: #f3f7f4; background: #f3f7f4; box-shadow: 0 0 0 1px rgb(20 83 45 / 0.08); }
 .st-card.is-light .st-top i { background: #cbe960; color: #14532d; }
 .st-card.is-mint { --st-bg: #d3ecdd; background: linear-gradient(150deg, #e3f5e8, #bfe3cc); }
 .st-card.is-mint .st-top i { background: #14532d; color: #cbe960; }
@@ -49,5 +49,5 @@
 .st-logos b, .st-faces b { display: grid; place-items: center; width: clamp(34px, 3vw, 42px); aspect-ratio: 1; margin-left: 8px; border-radius: 50%; font-size: 18px; font-weight: 500; line-height: 1; background: #cbe960; color: #14532d; }
 .st-brains i { display: block; width: 80%; height: 80%; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
 .st-faces { gap: 0; }
-.st-faces img { width: clamp(32px, 3vw, 42px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 3px #f6f8f3; }
+.st-faces img { width: clamp(32px, 3vw, 42px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 3px #f3f7f4; }
 .st-faces img + img { margin-left: -5px; }

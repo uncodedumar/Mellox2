@@ -48,7 +48,7 @@
   /* the sky is bright in both themes, so the hero always uses the dark-on-light text tokens */
   --mx-w: 13 17 20;
   --mx-fg: #0d1114;
-  --mx-bg: #f6f7f2;
+  --mx-bg: #ffffff;
   --mx-t1: #4d5780; --mx-t2: #4a5578; --mx-t3: #6b7494; --mx-t4: #5a6485;
   --mx-t5: #626c8f; --mx-t6: #1c2440; --mx-t7: #2a3354; --mx-t8: #4a5578;
   color: #0d1114;
@@ -88,7 +88,7 @@
   background: url("/Home/hero-bg.webp") center bottom / cover no-repeat;
   -webkit-mask-image: linear-gradient(to bottom, transparent 48%, #000 64%, #000 76%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 48%, #000 64%, #000 76%, transparent 100%); }
 .hero-stage { position: relative; z-index: 20; margin-top: -22vw; padding: 0 0 3vw; }
-.hero-stage .hero-dash { border-color: rgb(255 255 255 / 0.7); background: #f8faf6; box-shadow: 0 40px 100px -30px rgb(13 17 20 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.5); }
+.hero-stage .hero-dash { border-color: rgb(255 255 255 / 0.7); background: #fafcfb; box-shadow: 0 40px 100px -30px rgb(13 17 20 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.5); }
 :root[data-theme="light"] .hero-stage .hero-dash { border-color: rgb(255 255 255 / 0.7); }
 :root:not([data-theme="light"]) .hero-stage .hero-dash { background: #080c0b; }
 /* the app is fully solid: no backdrop showing through it */

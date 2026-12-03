@@ -340,11 +340,11 @@ html:not(.mx-live) .hero-bg *::after,
 /* ---------- Light theme ---------- */
 :root[data-theme="light"] {
   color-scheme: light;
-  --mx-bg: #f6f7f2;
+  --mx-bg: #ffffff;
   --mx-bg0: #ffffff;
   --mx-bg2: #ffffff;
-  --mx-bg3: #eef0e8;
-  --mx-bg-rgb: 246 247 242;
+  --mx-bg3: #eef3f0;
+  --mx-bg-rgb: 255 255 255;
   --mx-panel: #ffffff;
   --mx-w: 13 17 20;
   --mx-fg: #0d1114;
@@ -364,11 +364,11 @@ html:not(.mx-live) .hero-bg *::after,
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     color-scheme: light;
-    --mx-bg: #f6f7f2;
+    --mx-bg: #ffffff;
     --mx-bg0: #ffffff;
     --mx-bg2: #ffffff;
-    --mx-bg3: #eef0e8;
-    --mx-bg-rgb: 246 247 242;
+    --mx-bg3: #eef3f0;
+    --mx-bg-rgb: 255 255 255;
     --mx-panel: #ffffff;
     --mx-w: 13 17 20;
     --mx-fg: #0d1114;

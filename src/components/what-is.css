@@ -3,7 +3,7 @@
   --wi-ink: #0d1114; --wi-mut: rgb(13 17 20 / 0.62); --wi-green: #14532d; --wi-lime: #cbe960;
   padding: clamp(80px, 11vw, 150px) 20px clamp(32px, 4vw, 52px);
   text-align: center;
-  background: linear-gradient(180deg, var(--mx-bg) 0, #eef6cf 16%, #f6faea 55%, #ffffff 100%);
+  background: linear-gradient(180deg, var(--mx-bg) 0, #e8f4ec 16%, #f1f7f3 55%, #ffffff 100%);
   color: var(--wi-ink);
 }
 .wi-inner { max-width: 60rem; margin-inline: auto; }

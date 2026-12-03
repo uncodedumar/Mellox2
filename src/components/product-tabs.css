@@ -1,5 +1,5 @@
 /* Product tabs. Mellox palette: ink #0d1114, deep green #14532d, lime #cbe960. Always a light section. */
-.pt { --ink: #0d1114; --mut: rgb(13 17 20 / 0.62); padding: clamp(56px, 8vw, 110px) 20px clamp(64px, 9vw, 120px); background: linear-gradient(180deg, #f6faea 0, #ffffff 100%); color: var(--ink); }
+.pt { --ink: #0d1114; --mut: rgb(13 17 20 / 0.62); padding: clamp(56px, 8vw, 110px) 20px clamp(64px, 9vw, 120px); background: linear-gradient(180deg, #f1f7f3 0, #ffffff 100%); color: var(--ink); }
 .pt-head { max-width: 46rem; margin: 0 auto; text-align: center; }
 .pt-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 99px; font-size: 14px; font-weight: 600; background: rgb(255 255 255 / 0.85); box-shadow: 0 0 0 1px rgb(20 83 45 / 0.12); }
 .pt-pill svg { color: #14532d; }
@@ -43,7 +43,7 @@
 /* ============================ the screens (760 px wide) ============================ */
 .ps { --ink: #0f1417; --mut: #6b7480; --line: rgb(13 17 20 / 0.08); --soft: rgb(13 17 20 / 0.05); --shadow: 0 1px 2px rgb(13 17 20 / 0.04), 0 10px 24px -16px rgb(13 17 20 / 0.25); --grad: linear-gradient(90deg, #cdee5c, #34d6b4);
   width: 760px; padding: 18px 20px 26px; color: var(--ink); font-size: 12.5px; line-height: 1.35; text-align: left; font-family: inherit;
-  background: radial-gradient(40% 24% at 100% 0%, rgb(214 240 110 / 0.5), transparent 70%), radial-gradient(40% 24% at 0% 100%, rgb(160 235 200 / 0.35), transparent 70%), #f8faf6; }
+  background: radial-gradient(40% 24% at 100% 0%, rgb(214 240 110 / 0.5), transparent 70%), radial-gradient(40% 24% at 0% 100%, rgb(160 235 200 / 0.35), transparent 70%), #fafcfb; }
 .ps * { box-sizing: border-box; }
 .ps h3, .ps h4, .ps h5, .ps p { margin: 0; }
 .ps-title { font-size: 12.5px; padding: 5px 14px; border-radius: 99px; background: var(--soft); }

@@ -205,7 +205,7 @@
   position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; color: rgb(var(--f)); background: var(--bg);
 }
 :root[data-theme="light"] .pfx-stage {
-  --f: 13 17 20; --bg: #f6f7f2; --bg2: #ffffff; --card: #ffffff; --cardb: rgb(13 17 20 / 0.09); --shadow: 0 30px 70px -40px rgb(13 17 20 / 0.35);
+  --f: 13 17 20; --bg: #ffffff; --bg2: #ffffff; --card: #ffffff; --cardb: rgb(13 17 20 / 0.09); --shadow: 0 30px 70px -40px rgb(13 17 20 / 0.35);
   --lime: #566f00; --grn: #12a82c; --on-grn: #ffffff; --glow: 35 180 54; --ok: #12a82c;
 }
 /* ---- act 1: a control-room backdrop, a timeline of live product windows, and the Mellox orb ---- */

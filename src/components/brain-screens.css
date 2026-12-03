@@ -2,7 +2,7 @@
    screen is on show (.fb-win.is-on), so each one plays again every time you switch to it. */
 .bs { --ink: #0f1417; --mut: #6b7480; --line: rgb(13 17 20 / 0.08); --soft: rgb(13 17 20 / 0.045); --shadow: 0 1px 2px rgb(13 17 20 / 0.04), 0 10px 24px -16px rgb(13 17 20 / 0.25);
   width: 720px; min-height: 600px; color: var(--ink); font-size: 12.5px; line-height: 1.35; text-align: left; font-family: inherit;
-  background: radial-gradient(40% 30% at 100% 0%, rgb(214 240 110 / 0.5), transparent 70%), #f8faf6; }
+  background: radial-gradient(40% 30% at 100% 0%, rgb(214 240 110 / 0.5), transparent 70%), #fafcfb; }
 .bs * { box-sizing: border-box; }
 .bs h3, .bs h4, .bs h5, .bs p { margin: 0; }
 .bs-h { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }

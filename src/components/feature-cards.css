@@ -1,5 +1,5 @@
 /* Feature cards. Mellox palette: ink #0d1114, deep green #14532d, lime #cbe960, cream. Always a light section. */
-.fc { --fc-ink: #0d1114; --fc-mut: rgb(13 17 20 / 0.62); --fc-green: #14532d; padding: 0 20px clamp(40px, 6vw, 80px); background: linear-gradient(180deg, #ffffff 0, #f6faea 100%); color: var(--fc-ink); }
+.fc { --fc-ink: #0d1114; --fc-mut: rgb(13 17 20 / 0.62); --fc-green: #14532d; padding: 0 20px clamp(40px, 6vw, 80px); background: linear-gradient(180deg, #ffffff 0, #f1f7f3 100%); color: var(--fc-ink); }
 .fc-inner { max-width: 1180px; margin-inline: auto; }
 
 .fc-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; }
@@ -36,7 +36,7 @@
 
 /* ---------- Audience toggle pill: "Marketing on autopilot [switch] for agencies" ---------- */
 .at { display: flex; justify-content: center; margin-top: 0; }
-.at-pill { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.55em 1.3em; border-radius: 99px; font-size: clamp(1.1rem, 2.5vw, 2.1rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; white-space: nowrap; color: #f6f7f2; background: #0d1114; box-shadow: 0 24px 50px -26px rgb(13 17 20 / 0.6); max-width: 100%; }
+.at-pill { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.55em 1.3em; border-radius: 99px; font-size: clamp(1.1rem, 2.5vw, 2.1rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; white-space: nowrap; color: #ffffff; background: #0d1114; box-shadow: 0 24px 50px -26px rgb(13 17 20 / 0.6); max-width: 100%; }
 
 .at-switch { position: relative; flex: none; width: 1.7em; height: 0.95em; border-radius: 99px; background: #4b5258; transition: background 0.3s ease; }
 .at-switch.is-on { background: #3ddc57; }

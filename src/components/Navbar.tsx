@@ -8,6 +8,7 @@ import ThemeToggle from "./ThemeToggle";
 import "./navbar.css";
 
 const APP_URL = "https://app.mellox.ai";
+const LOGIN_URL = "https://mellox.ai/login";
 
 type Child = { label: string; hint: string; href: string; group?: string };
 type NavLink = { label: string; href: string; children?: Child[] };
@@ -145,7 +146,7 @@ export default function Navbar() {
 
         <div className="nb-right">
           <ThemeToggle />
-          <a href={APP_URL} className="nb-login">
+          <a href={LOGIN_URL} className="nb-login">
             Log in
           </a>
           <Link href="/demo" className="nb-ghost">
@@ -193,7 +194,7 @@ export default function Navbar() {
               ),
             )}
             <li className="nb-m-actions">
-              <a href={APP_URL} onClick={close} className="nb-ghost">
+              <a href={LOGIN_URL} onClick={close} className="nb-ghost">
                 Log in
               </a>
               <Link href="/demo" onClick={close} className="nb-ghost">

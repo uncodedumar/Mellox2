@@ -1,5 +1,5 @@
 /* Agency mode: the Command Center over a painted backdrop. Mellox palette. Always a light section. */
-.cc { overflow-x: clip; --ink: #0d1114; --mut: rgb(13 17 20 / 0.62); padding: clamp(56px, 8vw, 110px) 20px clamp(64px, 9vw, 120px); background: linear-gradient(180deg, #ffffff 0, #f6faea 100%); color: var(--ink); }
+.cc { overflow-x: clip; --ink: #0d1114; --mut: rgb(13 17 20 / 0.62); padding: clamp(56px, 8vw, 110px) 20px clamp(64px, 9vw, 120px); background: linear-gradient(180deg, #ffffff 0, #f1f7f3 100%); color: var(--ink); }
 .cc-head { max-width: 46rem; margin: 0 auto; text-align: center; }
 .cc-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 99px; font-size: 14px; font-weight: 600; background: rgb(255 255 255 / 0.85); box-shadow: 0 0 0 1px rgb(20 83 45 / 0.12); }
 .cc-pill svg { color: #14532d; }
@@ -13,10 +13,10 @@
 .cc-track.is-live .cc-pin { position: sticky; top: 0; height: 100svh; z-index: 2; }
 /* the curtain has to sit above the section that waits behind it, and the track ends where the curtain does */
 .cc.cc:has(.cc-track.is-live) { z-index: 3; padding-bottom: 0; background-color: transparent; background-repeat: no-repeat; background-size: 100% var(--cc-top, 100%); }
-.cc-track.is-live .cc-pin { background: #f6faea; }
+.cc-track.is-live .cc-pin { background: #f1f7f3; }
 .cc-track.is-live .cc-frame { will-change: transform; }
 .cc-frame { background: #f6d9a8 url("/Home/command-sunset.webp") center / cover no-repeat; container-type: inline-size; position: relative; width: 100%; max-width: 1600px; margin: 0 auto; aspect-ratio: 1434 / 830; border-radius: 3cqw; overflow: hidden;  box-shadow: 0 40px 80px -40px rgb(13 17 20 / 0.45); }
-.cc-window { position: absolute; left: calc(4.32% - 1px); top: calc(8.57% - 1px); right: calc(4.18% - 1px); bottom: calc(8.4% - 1px); overflow: hidden; border-radius: 2cqw; background: radial-gradient(34% 22% at 0% 0%, rgb(214 240 110 / 0.4), transparent 70%), radial-gradient(34% 22% at 100% 100%, rgb(160 235 200 / 0.3), transparent 70%), #f8faf6; box-shadow: 0 30px 60px -24px rgb(13 17 20 / 0.5), 0 0 0 1px rgb(13 17 20 / 0.05); }
+.cc-window { position: absolute; left: calc(4.32% - 1px); top: calc(8.57% - 1px); right: calc(4.18% - 1px); bottom: calc(8.4% - 1px); overflow: hidden; border-radius: 2cqw; background: radial-gradient(34% 22% at 0% 0%, rgb(214 240 110 / 0.4), transparent 70%), radial-gradient(34% 22% at 100% 100%, rgb(160 235 200 / 0.3), transparent 70%), #fafcfb; box-shadow: 0 30px 60px -24px rgb(13 17 20 / 0.5), 0 0 0 1px rgb(13 17 20 / 0.05); }
 .cc-screen { position: relative; width: 1180px; transform: scale(var(--s, 0.9)); transform-origin: 0 0; font-size: 13px; line-height: 1.35; color: #0f1417;
   background: none; }
 .cc-screen * { box-sizing: border-box; }

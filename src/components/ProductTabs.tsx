@@ -10,7 +10,7 @@ const CARDS = [
     key: "calendar",
     title: "Plan a month in one click",
     text: "Pick how long and where to post. Mox fills your calendar with drafts you approve.",
-    from: "#eef6cf",
+    from: "#e8f4ec",
     to: "#d9f3e4",
     Screen: CalendarScreen,
     h: 520,
