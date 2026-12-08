@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowLeft, BarChart3, Calendar, Eye, FileText, Inbox, LayoutGrid, Link2, List, MessageSquare, MoreHorizontal, Plus, Search, Sparkles, Users, Wand2, Zap } from "lucide-react";
-import { prefersStaticMotion } from "@/lib/motion";
+import { ArrowLeft, BarChart3, Calendar, Eye, FileText, Inbox, LayoutGrid, Link2, List, MessageSquare, MoreHorizontal, Plus, Rocket, Search, Sparkles, Users, Wand2, Zap } from "lucide-react";
 import "./command-center.css";
+import FloatCursors, { DULL } from "./FloatCursors";
 
 /* Agency mode: the Command Center, drawn in code over a painted backdrop. Every client here is a made-up sample brand. */
 
@@ -47,104 +47,19 @@ const TABS: [string, string?, string?][] = [
   ["Autopilot", "5", "red"],
 ];
 
+const LOGOS = ["antrosys", "aramco", "dior", "lamborghini", "mclaren"];
+const TEAM: [string, string, string][] = [
+  ["/Home/avatar-1.webp", "Maya", "Admin"],
+  ["/Home/avatar-2.webp", "Sam", "Editor"],
+  ["/Home/avatar-3.webp", "Lena", "Approver"],
+];
+
 const STATE_LABEL = { setup: "Setup", risk: "At risk", ok: "Healthy" } as const;
 
 export default function CommandCenter() {
   const stageRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
-  const pinRef = useRef<HTMLDivElement>(null);
-
-  // Scroll-driven: the frame pins and zooms until it fills the screen exactly, then the whole section swipes up like a
-  // curtain while the section after it stays still behind it, and only moves on once the curtain has gone.
-  useEffect(() => {
-    const track = trackRef.current;
-    const frame = frameRef.current;
-    const pin = pinRef.current;
-    if (!track || !frame || !pin) return;
-    const next = track.closest("section")?.nextElementSibling as HTMLElement | null;
-    const still = prefersStaticMotion();
-    let live = false;
-    let zoomLen = 0; // px of scrolling the zoom takes
-    let swipeLen = 0; // px of scrolling the swipe takes (one screen)
-    let cover = 1; // the scale at which the frame exactly fills the screen
-    let raf = 0;
-
-    const clamp = (v: number) => Math.min(1, Math.max(0, v));
-    const ease = (t: number) => t * t * (3 - 2 * t);
-
-    const reset = () => {
-      frame.style.transform = "";
-      frame.style.boxShadow = "";
-      frame.style.borderRadius = "";
-      frame.style.aspectRatio = "";
-      pin.style.transform = "";
-      if (next) {
-        next.style.marginTop = "";
-        next.style.transform = "";
-        next.style.willChange = "";
-      }
-    };
-
-    const layout = () => {
-      live = !still && window.innerWidth > 900;
-      track.classList.toggle("is-live", live);
-      if (!live) return reset();
-      const vh = window.innerHeight;
-      const vw = document.documentElement.clientWidth;
-      zoomLen = vh * 1.1;
-      swipeLen = vh;
-      track.style.height = `${vh + zoomLen + swipeLen}px`;
-      track.closest("section")?.style.setProperty("--cc-top", `${track.offsetTop}px`);
-      // the frame takes the screen's own shape, so at full zoom it is the screen: the painted backdrop and the dashboard window,
-      // nothing cropped and nothing faded
-      frame.style.aspectRatio = `${vw} / ${vh}`;
-      cover = vw / frame.offsetWidth;
-      // pull the next section up under the curtain, so it is already on screen when the curtain lifts
-      if (next) {
-        next.style.marginTop = `${-swipeLen}px`;
-        next.style.willChange = "transform";
-      }
-    };
-
-    const paint = () => {
-      raf = 0;
-      if (!live) return;
-      const scrolled = -track.getBoundingClientRect().top;
-      const z = ease(clamp(scrolled / zoomLen));
-      const sw = Math.min(swipeLen, Math.max(0, scrolled - zoomLen)); // how far the curtain has lifted
-      const startScale = 0.8;
-      frame.style.transform = `scale(${(startScale + (cover - startScale) * z).toFixed(4)})`;
-      frame.style.borderRadius = `${(3 * (1 - z)).toFixed(2)}cqw`;
-      frame.style.boxShadow = `0 40px 80px -40px rgb(13 17 20 / ${(0.45 * (1 - z)).toFixed(3)})`;
-      pin.style.transform = sw > 0 ? `translate3d(0, ${(-sw).toFixed(1)}px, 0)` : "";
-      if (next) next.style.transform = sw > 0 && sw < swipeLen ? `translate3d(0, ${(sw - swipeLen).toFixed(1)}px, 0)` : "";
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(paint);
-    };
-    const onResize = () => {
-      layout();
-      paint();
-    };
-    layout();
-    paint();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize);
-    const ro = new ResizeObserver(onResize);
-    ro.observe(frame);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-      ro.disconnect();
-      cancelAnimationFrame(raf);
-      reset();
-    };
-  }, []);
-
   // the screen is drawn 1180 px wide, three client cards across; scale it to the window. The client list is clipped to the window and slowly pans
   // down and back, so every client gets its turn on show.
   useEffect(() => {
@@ -184,10 +99,9 @@ export default function CommandCenter() {
         <p>Review, schedule and track dozens of brands from one place.</p>
       </div>
 
-      <div className="cc-track" ref={trackRef}>
-        <div className="cc-pin" ref={pinRef}>
-      <div className="cc-frame" ref={frameRef}>
+      <div className="cc-frame">
         <div className="cc-window" ref={stageRef}>
+          <FloatCursors items={[{ name: "Maya", color: DULL.violet, path: 1 }, { name: "Sam", color: DULL.clay, path: 2 }, { name: "Ava", color: DULL.sage, path: 3 }, { name: "Leo", color: DULL.blue, path: 1, delay: -11 }]} />
           <div className="cc-screen" aria-hidden="true">
             <header className="cc-top">
               <span className="cc-back">
@@ -317,8 +231,52 @@ export default function CommandCenter() {
           </div>
         </div>
       </div>
-        </div>
-      </div>
+
+      <ul className="cc-perks">
+        <li>
+          <div className="cc-pv cc-pv-logos" aria-hidden="true">
+            {LOGOS.map((n) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={n} src={`/Home/clients/${n}.webp`} alt="" width={40} height={40} />
+            ))}
+            <span>+27</span>
+          </div>
+          <h3>All your clients, one place</h3>
+          <p>Every brand, its queue and its results in a single view. Switch client in one click.</p>
+        </li>
+        <li>
+          <div className="cc-pv cc-pv-team" aria-hidden="true">
+            {TEAM.map(([src, name, role]) => (
+              <span key={name}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={src} alt="" width={28} height={28} />
+                <b>{name}</b>
+                <em>{role}</em>
+              </span>
+            ))}
+            <span className="cc-invite">
+              <Plus size={13} /> Invite teammate
+            </span>
+          </div>
+          <h3>One workspace, your whole team</h3>
+          <p>Admins, editors and approvers share every client, with roles and access you control.</p>
+        </li>
+        <li>
+          <div className="cc-pv cc-pv-share" aria-hidden="true">
+            <span className="cc-link">
+              <Link2 size={13} /> mellox.ai/review/aramco
+            </span>
+            <span className="cc-ok">
+              <Eye size={13} /> Client viewed <em>2m ago</em>
+            </span>
+            <span className="cc-ok good">
+              <Sparkles size={13} /> 6 posts approved
+            </span>
+          </div>
+          <h3>Share and get approvals</h3>
+          <p>Send clients a private link to review posts. Feedback and sign-off land right back here.</p>
+        </li>
+      </ul>
     </section>
   );
 }

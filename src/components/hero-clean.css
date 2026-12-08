@@ -41,10 +41,8 @@
   .hero-chip { padding: 8px 12px; font-size: 13.5px; }
 }
 
-/* ---------- Sky hero: tall landscape backdrop that scrolls with the page ---------- */
+/* ---------- Sky hero: the scene itself lives in hero-scene.css; this sets its colour tokens ---------- */
 .hero-sky {
-  /* the section is as tall as the artwork (2240 x 1888), so the whole scene scrolls past */
-  min-height: max(100svh, calc(100vw * 1888 / 2240));
   /* the sky is bright in both themes, so the hero always uses the dark-on-light text tokens */
   --mx-w: 13 17 20;
   --mx-fg: #0d1114;
@@ -52,15 +50,6 @@
   --mx-t1: #4d5780; --mx-t2: #4a5578; --mx-t3: #6b7494; --mx-t4: #5a6485;
   --mx-t5: #626c8f; --mx-t6: #1c2440; --mx-t7: #2a3354; --mx-t8: #4a5578;
   color: #0d1114;
-}
-.hero-sky-bg {
-  position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: url("/Home/hero-bg.webp") center bottom / cover no-repeat, #bfe6f3;
-}
-/* soft wash behind the copy so it stays readable on the bright sky */
-.hero-sky-bg::after {
-  content: ""; position: absolute; inset: 0;
-  background: radial-gradient(50% 30% at 50% 22%, rgb(255 255 255 / 0.45), transparent 75%);
 }
 .hero-sky .hero-sub, .hero-sky .hero-note { color: rgb(13 17 20 / 0.72); }
 
@@ -79,21 +68,6 @@
 /* ---------- Static headline ---------- */
 .hero-h1 { margin-top: 28px; max-width: 58rem; text-align: center; font-size: clamp(2.3rem, 5.4vw, 4.6rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; color: #0d1114; }
 .hero-sky .hero-sub { max-width: 40rem; }
-.hero-sky-bg { bottom: -12vw; will-change: transform; }
-
-/* ---------- Stage: the dashboard rides up over the hills of the SAME backdrop, and the scene melts to white below it ---------- */
-.hero-sky-bg { bottom: 5vw; -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%); mask-image: linear-gradient(to bottom, #000 74%, transparent 100%); }
-/* a second copy of the artwork showing only the hills; it parallaxes at a different speed so the land has depth */
-.hero-sky-hills { position: absolute; inset: 0 0 5vw 0; z-index: 0; pointer-events: none; will-change: transform;
-  background: url("/Home/hero-bg.webp") center bottom / cover no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 48%, #000 64%, #000 76%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 48%, #000 64%, #000 76%, transparent 100%); }
-.hero-stage { position: relative; z-index: 20; margin-top: -22vw; padding: 0 0 3vw; }
-.hero-stage .hero-dash { border-color: rgb(255 255 255 / 0.7); background: #fafcfb; box-shadow: 0 40px 100px -30px rgb(13 17 20 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.5); }
-:root[data-theme="light"] .hero-stage .hero-dash { border-color: rgb(255 255 255 / 0.7); }
-:root:not([data-theme="light"]) .hero-stage .hero-dash { background: #080c0b; }
-/* the app is fully solid: no backdrop showing through it */
-.hero-stage .hero-dash-ui { opacity: 1; }
-
 /* ---------- Hero website bar: a white pill with a dark button, like the reference ---------- */
 .hero-sky .hero-start { width: min(100%, 560px); margin-top: 32px; padding: 6px; border: 0; border-radius: 99px; background: #fff; box-shadow: 0 18px 44px -18px rgb(13 17 20 / 0.35); }
 .hero-sky .hero-start:focus-within { box-shadow: 0 0 0 4px rgb(255 255 255 / 0.6), 0 18px 44px -18px rgb(13 17 20 / 0.35); }

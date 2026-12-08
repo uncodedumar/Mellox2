@@ -5,7 +5,7 @@ import type { Plan } from "./pricing";
 // Content for the use-case pages at /use-cases/<slug>.
 // Grounded in what the site already says (about page audiences, the "problems" section, pricing and docs).
 
-export type UseCaseSlug = "agencies" | "startups" | "in-house-teams";
+export type UseCaseSlug = "agencies" | "startups" | "businesses";
 
 /**
  * A real customer story. Only fields you fill in are shown, and the whole block stays hidden until there is
@@ -148,15 +148,15 @@ export const USE_CASES: UseCase[] = [
     story: ANTROSYS,
   },
   {
-    slug: "in-house-teams",
-    name: "In-house teams",
+    slug: "businesses",
+    name: "Businesses",
     hint: "One shared workspace for marketing",
     icon: Building2,
     accent: "var(--brain-blue)",
     headline: ["One shared workspace for", "the whole marketing team."],
     lede: "Keep strategy, drafts and approvals in one place, so everyone works from the same brand, the same plan and the same live picture.",
     metaDescription:
-      "Mellox for in-house marketing teams: a shared workspace for strategy, drafts and approvals, with Brand DNA that keeps everyone on-brand.",
+      "Mellox for businesses: a shared workspace for strategy, drafts and approvals, with Brand DNA that keeps everyone on-brand.",
     visual: "distribution",
     pains: [
       {

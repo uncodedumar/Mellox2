@@ -62,7 +62,6 @@ export function Mellox2Home() {
           label="New in Mellox 2.0"
           title="Everything we shipped, in one app."
           blurb="Campaigns, Inspo, video, creator ads, posters, analytics and more."
-          wide
         />
         <ShippedExplorer />
       </div>
@@ -143,8 +142,9 @@ export function ConnectorGrid() {
   return (
     <section id="new-connectors" className="px-section m2">
       <div className="px-inner">
-        <p className="px-label">New connectors</p>
-        <div className="px-rule" />
+        <p className="mx-label">
+              <span className="pz-sec-pill">New connectors</span>
+            </p>
         <div className="ft-head" data-reveal>
           <h2>New connectors in Mellox 2.0</h2>
           <p>Publish, edit, save and track with the apps your team already uses.</p>

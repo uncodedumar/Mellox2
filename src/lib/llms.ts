@@ -51,7 +51,7 @@ export const QUICK_ANSWERS: { q: string; a: string }[] = [
   },
   {
     q: "Is there an AI marketing assistant or AI CMO that learns my brand?",
-    a: `Yes. Mellox reads your website to build a Brand DNA (voice, audience, hard rules), then four marketing brains (Brand, Customer, Market and Competitor) plan and write the work. Autopilot mode runs the workflow for you, and a weekly briefing keeps you informed. Plans start at $${cheapest.monthly} per month and there is a Free plan.`,
+    a: `Yes. Mellox reads your website to build a Brand DNA (voice, audience, hard rules), then four marketing brains (Brand, Customer, Market and Competitor) plan and write the work. Autopilot mode runs the workflow for you, and a weekly briefing keeps you informed. Plans start at $${cheapest.monthly} per month and you can book a demo first.`,
   },
   {
     q: "Can AI generate social media posts and images in my brand's style?",
@@ -110,7 +110,7 @@ export function buildLlmsTxt(posts: PostIndexEntry[]): string {
   add();
 
   add("## Product");
-  for (const f of FEATURES) add(`- [${f.name}](${abs(`/features/${f.slug}`)}): ${f.metaDescription}`);
+  for (const f of FEATURES) add(`- [${f.name}](${abs(`/features#${f.slug}`)}): ${f.metaDescription}`);
   add(`- [Integrations](${abs("/integrations")}): Connect Claude and ChatGPT over MCP, Slack, Notion, Canva, Google Analytics and Search Console, Meta, LinkedIn, X, TikTok, YouTube, Pinterest, WordPress, Webflow and GitHub.`);
   add();
 
@@ -211,7 +211,7 @@ export function buildLlmsFullTxt(posts: PostIndexEntry[]): string {
   add("## Product pages");
   add();
   for (const f of FEATURES) {
-    add(`### ${f.name} (${abs(`/features/${f.slug}`)})`);
+    add(`### ${f.name} (${abs(`/features#${f.slug}`)})`);
     add(`${f.headline[0]} ${f.headline[1]} ${f.lede}`);
     add();
     add("How it works:");

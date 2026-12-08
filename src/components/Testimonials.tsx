@@ -71,9 +71,9 @@ function Card({ t }: { t: (typeof testimonials)[number] }) {
 }
 
 /** Customer stories over a painted meadow: a heading, one honest stat, and a slow row of cards that bleeds off both edges. */
-export default function Testimonials() {
+export default function Testimonials({ meadow = false }: { meadow?: boolean } = {}) {
   return (
-    <section id="testimonials" aria-labelledby="tm-title" className="tm relative z-[1]">
+    <section id="testimonials" aria-labelledby="tm-title" className={`tm${meadow ? " tm-path" : ""} relative z-[1]`}>
       <div className="tm-top">
         <div>
           <h2 id="tm-title">What teams say about Mellox</h2>

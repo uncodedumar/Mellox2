@@ -4,7 +4,6 @@ import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import ThemeToggle from "./ThemeToggle";
 import "./navbar.css";
 
 const APP_URL = "https://app.mellox.ai";
@@ -19,14 +18,7 @@ const links: NavLink[] = [
     label: "Product",
     href: "/features",
     children: [
-      { label: "All features", hint: "Follow Mox through everything Mellox does", href: "/features" },
-      { label: "Mellox 2.0 and Mox", hint: "Everything new, with Mox", href: "/features/mellox-2" },
-      { label: "Brand DNA", hint: "AI that sounds like you", href: "/features/brand-dna" },
-      { label: "AI Visibility (GEO)", hint: "See how AI talks about you", href: "/features/ai-visibility" },
-      { label: "The Four Brains", hint: "Four specialists, one answer", href: "/features/four-brains" },
-      { label: "Distribution", hint: "Publish natively everywhere", href: "/features/distribution" },
-      { label: "Agency Mode", hint: "Every client, one command deck", href: "/features/agency-mode" },
-      { label: "Autopilot", hint: "Sit back and watch it work", href: "/features/autopilot" },
+      { label: "Features", hint: "Meet Mox and everything Mellox does", href: "/features" },
       { label: "Integrations", hint: "Claude, ChatGPT, Slack, Notion, Canva", href: "/integrations" },
     ],
   },
@@ -36,7 +28,7 @@ const links: NavLink[] = [
     children: [
       { label: "Agencies", hint: "Every client, one command deck", href: "/use-cases/agencies" },
       { label: "Startups", hint: "A marketing team without hiring one", href: "/use-cases/startups" },
-      { label: "In-house teams", hint: "One shared workspace", href: "/use-cases/in-house-teams" },
+      { label: "Businesses", hint: "One shared workspace", href: "/use-cases/businesses" },
     ],
   },
   { label: "Pricing", href: "/pricing" },
@@ -125,7 +117,7 @@ export default function Navbar() {
         <Link href="/" aria-label="Mellox AI home" className="nb-brand">
           <Image src="/brand/mark-lime.svg" alt="" width={38} height={20} priority className="nb-mark nb-mark-lime" />
           <Image src="/brand/mark-green.svg" alt="" width={38} height={20} priority className="nb-mark nb-mark-green" />
-          <span>Mellox</span>
+          <span>Mellox AI</span>
         </Link>
 
         <nav aria-label="Primary" className="nb-nav">
@@ -145,7 +137,6 @@ export default function Navbar() {
         </nav>
 
         <div className="nb-right">
-          <ThemeToggle />
           <a href={LOGIN_URL} className="nb-login">
             Log in
           </a>

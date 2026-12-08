@@ -1,107 +1,142 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { prefersStaticMotion } from "@/lib/motion";
+import { useEffect, useRef, useState } from "react";
+import { STATIC_MOTION_QUERY } from "@/lib/motion";
+import "./autopilot.css";
 
-const WORDS = ["agencies", "startups", "in-house teams", "local shops"];
+const LEAD = "Marketing on autopilot";
+const TAIL = "for agencies";
+// what gets typed, in order: the sentence, the switch (one keystroke), the audience
+const TOTAL = LEAD.length + 1 + TAIL.length;
 
-type Phase = "idle" | "move" | "press";
+/* the scroll story, as fractions of the pinned distance */
+const TYPE_FROM = -0.12;
+const TYPE_TO = 0.34;
+const FLIP_AT = 0.46; // the switch turns on, once
+const DAWN_FROM = 0.56;
+const DAWN_LEN = 0.16;
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+const smooth = (v: number) => v * v * (3 - 2 * v);
+
+/** Text still being typed: the last three letters carry the colour, like a lit caret. */
+function Typed({ text, count }: { text: string; count: number }) {
+  const shown = text.slice(0, Math.max(0, count));
+  if (count >= text.length || count <= 0) return <>{shown}</>;
+  const cut = Math.max(0, shown.length - 3);
+  return (
+    <>
+      {shown.slice(0, cut)}
+      <span className="at-hot">{shown.slice(cut)}</span>
+    </>
+  );
+}
 
 /**
- * "Marketing on autopilot [toggle] for {agencies}": a cursor glides in, clicks the toggle, the switch flips off,
- * the audience word swaps with a soft slide and blur, and the switch flips back on.
- * Reduced-motion visitors get the first phrase, static.
+ * "Marketing on autopilot [switch] for agencies".
+ * Desktop: the section pins on the dark page and scrolling drives it. The line types itself, the switch turns on, and the
+ * screen turns to daylight with the line sitting in a pill. From there the page stays light (<html data-dawn> switches
+ * night.css off); scrolling back runs it in reverse.
+ * Touch and reduced-motion visitors get the finished pill, with the switch turning on as it comes into view.
  */
 export default function AudienceToggle() {
-  const [index, setIndex] = useState(0);
-  const [on, setOn] = useState(true);
-  const [phase, setPhase] = useState<Phase>("idle");
-  const [widths, setWidths] = useState<number[]>([]);
-  const refs = useRef<(HTMLSpanElement | null)[]>([]);
-  const pillRef = useRef<HTMLDivElement>(null);
-
-  // measure every word, again whenever the font finishes loading or the pill's size changes, so no word is ever clipped
-  useLayoutEffect(() => {
-    const measure = () => setWidths(refs.current.map((el) => (el ? Math.ceil(el.getBoundingClientRect().width) + 3 : 0)));
-    measure();
-    void document.fonts?.ready.then(measure);
-    window.addEventListener("resize", measure);
-    const ro = new ResizeObserver(measure);
-    if (pillRef.current) ro.observe(pillRef.current);
-    return () => {
-      window.removeEventListener("resize", measure);
-      ro.disconnect();
-    };
-  }, []);
+  const [pinned, setPinned] = useState(false);
+  const [typed, setTyped] = useState(TOTAL);
+  const [on, setOn] = useState(false);
+  const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (prefersStaticMotion()) return;
-    let cancelled = false;
-    const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+    const el = root.current;
+    if (!el) return;
+    const mq = window.matchMedia(STATIC_MOTION_QUERY);
+    const html = document.documentElement;
+    let raf = 0;
+    let stop = () => {};
 
-    const run = async () => {
-      let i = 0;
-      await wait(1600);
-      while (!cancelled) {
-        setPhase("move");
-        await wait(750);
-        if (cancelled) return;
-        setPhase("press");
-        await wait(170);
-        setOn(false);
-        await wait(260);
-        i = (i + 1) % WORDS.length;
-        setIndex(i);
-        await wait(520);
-        if (cancelled) return;
-        setOn(true);
-        await wait(320);
-        setPhase("move"); // release
-        await wait(260);
-        setPhase("idle");
-        await wait(2200);
-      }
+    const scrub = () => {
+      const r = el.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      const s = total > 0 ? -r.top / total : 0;
+
+      setTyped(Math.round(clamp01((s - TYPE_FROM) / (TYPE_TO - TYPE_FROM)) * TOTAL));
+      setOn(s >= FLIP_AT);
+
+      // daylight
+      const d = smooth(clamp01((s - DAWN_FROM) / DAWN_LEN));
+      el.style.setProperty("--d", d.toFixed(3));
+      el.style.setProperty("--pill", clamp01(d * 3).toFixed(3));
+      html.toggleAttribute("data-dawn", d >= 0.5);
     };
-    void run();
+
+    // touch / reduced motion: no pinning; daylight returns once the pill has scrolled up the screen
+    const still = () => {
+      const top = el.getBoundingClientRect().top;
+      setOn(top < window.innerHeight * 0.7);
+      html.toggleAttribute("data-dawn", top < window.innerHeight * 0.25);
+    };
+
+    const sync = () => {
+      stop();
+      const pin = !mq.matches;
+      setPinned(pin);
+      const read = pin ? scrub : still;
+      const onScroll = () => {
+        if (!raf) {
+          raf = requestAnimationFrame(() => {
+            raf = 0;
+            read();
+          });
+        }
+      };
+      if (pin) {
+        el.classList.add("is-pinned"); // apply the height now, so the first read measures the pinned layout
+      } else {
+        el.classList.remove("is-pinned");
+        el.style.removeProperty("--d");
+        el.style.removeProperty("--pill");
+        setTyped(TOTAL);
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      read();
+      stop = () => {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+        cancelAnimationFrame(raf);
+        raf = 0;
+      };
+    };
+    sync();
+    mq.addEventListener("change", sync);
     return () => {
-      cancelled = true;
+      mq.removeEventListener("change", sync);
+      stop();
+      html.removeAttribute("data-dawn");
     };
   }, []);
 
-  const w = widths[index];
+  const afterLead = typed - LEAD.length;
+  const tailCount = afterLead - 1;
 
   return (
-    <div className="at" role="img" aria-label={`Marketing on autopilot for ${WORDS.join(", ")}`}>
-      <div ref={pillRef} className="at-pill" aria-hidden="true">
-        <span>Marketing on autopilot</span>
-
-        <span className={`at-switch${on ? " is-on" : ""}`}>
-          <i />
-          <span className={`at-cursor is-${phase}`}>
-            <i />
-            <svg viewBox="0 0 20 24" aria-hidden="true">
-              <path d="M3 2l12 8.4-5.4 1.1 3.2 6.5-2.7 1.3-3.2-6.5L3 16.2z" fill="#16a34a" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
-            </svg>
-            <em>Mox</em>
+    <section ref={root} className={`at${pinned ? " is-pinned" : ""}`} aria-label={`${LEAD} ${TAIL}`}>
+      <div className="at-stick">
+        <div className="at-pill" aria-hidden="true">
+          <span>
+            <Typed text={LEAD} count={typed} />
           </span>
-        </span>
 
-        <span className="at-for">for</span>
+          <span className={`at-switch${on ? " is-on" : ""}${afterLead > 0 ? "" : " is-waiting"}`}>
+            <i />
+          </span>
 
-        <span className="at-words" style={w ? { width: w } : undefined}>
-          {WORDS.map((word, i) => (
-            <span
-              key={word}
-              ref={(el) => {
-                refs.current[i] = el;
-              }}
-              className={`at-word${i === index ? " is-active" : ""}`}
-            >
-              {word}
+          {tailCount > 0 && (
+            <span>
+              <Typed text={TAIL} count={tailCount} />
             </span>
-          ))}
-        </span>
+          )}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

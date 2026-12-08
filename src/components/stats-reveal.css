@@ -1,5 +1,7 @@
 /* "By the numbers": cards around a heading that drift in and colour up as you scroll. Mellox palette: ink #0d1114, deep green #14532d, lime #cbe960. */
-.st { --ink: #0d1114; --mut: rgb(13 17 20 / 0.62); background: #fff; color: var(--ink); padding: clamp(56px, 8vw, 110px) 20px; }
+.st { --ink: #0d1114; --mut: rgb(13 17 20 / 0.62); color: var(--ink); padding: clamp(56px, 8vw, 110px) 20px;
+  /* picks up the grey of the Four Brains section above and eases it into white */
+  background: linear-gradient(180deg, #eff1f3 0, rgb(241 243 244) 70px, rgb(245 246 247) 170px, rgb(250 250 251) 290px, rgb(253 253 253) 380px, #fff 460px) #fff; }
 
 /* phones and reduced motion: a plain grid, everything already in colour */
 .st-pin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 640px; margin: 0 auto; }

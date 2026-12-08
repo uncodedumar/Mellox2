@@ -50,3 +50,18 @@
 @media (max-width: 700px) and (pointer: coarse) { .tr-logo:nth-child(even) { display: none; } }
 @media (max-width: 700px) and (hover: none) { .tr-logo:nth-child(even) { display: none; } }
 @media (max-width: 700px) and (prefers-reduced-motion: reduce) { .tr-logo:nth-child(even) { display: none; } }
+
+/* ---------- new scene: a bright blue sky with soft clouds, and the grassy hills cut-out along the foot ---------- */
+.tr-sky { background: linear-gradient(180deg, #4aa9ee 0%, #6fbcf3 30%, #9bd3f8 62%, #cdeafc 100%); overflow: hidden; }
+.tr-sky::before { content: none; }
+/* clouds drifting slowly across the sky */
+.tr-sky::after { content: ""; position: absolute; inset: 0; background:
+  url("/Home/scene/cloud-1.webp") 8% 20% / 26cqw auto no-repeat,
+  url("/Home/scene/cloud-3.webp") 78% 12% / 22cqw auto no-repeat,
+  url("/Home/scene/cloud-3.webp") 60% 46% / 16cqw auto no-repeat,
+  url("/Home/scene/cloud-1.webp") 22% 52% / 18cqw auto no-repeat;
+  opacity: 0.9; animation: tr-clouds 60s ease-in-out infinite alternate; }
+@keyframes tr-clouds { from { transform: translateX(-2.5cqw); } to { transform: translateX(2.5cqw); } }
+.tr-hills { background-image: url("/Home/hills-grass.webp"); background-position: center bottom; background-size: 100% auto; }
+.tr-stage { height: min(calc(var(--k) * 78cqw), calc(var(--k) * 1100px)); }
+@media (prefers-reduced-motion: reduce) { .tr-sky::after { animation: none; } }

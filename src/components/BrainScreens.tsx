@@ -5,15 +5,6 @@ import "./brain-strategy.css";
 /* The four brains, drawn in code (no screenshots). Each screen is 720 px wide and is scaled to fit by FourBrains.
    Sample content only. Every screen has a little "intelligence" animation that plays while it is on show. */
 
-const TABS = [
-  { k: "home", label: "Home" },
-  { k: "brand", label: "Brand", icon: "/brains/brand.svg", c: "#b489d1" },
-  { k: "customer", label: "Audience", icon: "/brains/customer.svg", c: "#0756e7" },
-  { k: "competitor", label: "Competitors", icon: "/brains/competitor.svg", c: "#ee3445" },
-  { k: "market", label: "Market", icon: "/brains/market.svg", c: "#fe7032" },
-  { k: "strategy", label: "Strategy", c: "#22c55e", four: true },
-] as const;
-
 /** The four brain marks together: the Strategy icon. */
 export function FourMark() {
   const m = [
@@ -31,34 +22,10 @@ export function FourMark() {
   );
 }
 
-function Tabs({ on }: { on: string }) {
-  return (
-    <nav className="bs-tabs">
-      {TABS.map((t) => {
-        const hot = t.k === on;
-        const c = "c" in t ? t.c : "#6b7480";
-        return (
-          <span key={t.k} className={hot ? "is-on" : undefined} style={{ "--c": c } as React.CSSProperties}>
-            {"icon" in t ? (
-              <i style={{ maskImage: `url(${t.icon})`, WebkitMaskImage: `url(${t.icon})` }} />
-            ) : "four" in t ? (
-              <FourMark />
-            ) : (
-              <i className="plain" />
-            )}
-            {t.label}
-          </span>
-        );
-      })}
-    </nav>
-  );
-}
-
 /* ---------------------------------------------------------------- Brand */
 export function BrandScreen() {
   return (
     <div className="bs bs-brand">
-      <Tabs on="brand" />
       <div className="bs-body">
         <p className="bs-kicker">
           <b /> Living brand memory
@@ -139,7 +106,6 @@ export function CustomerScreen() {
   let n = 0;
   return (
     <div className="bs bs-customer">
-      <Tabs on="customer" />
       <div className="bs-body">
         <div className="bs-card bs-top">
           <div>
@@ -180,7 +146,6 @@ const TRENDS: [string, string, number, number[]][] = [
 export function MarketScreen() {
   return (
     <div className="bs bs-market">
-      <Tabs on="market" />
       <div className="bs-body">
         <div className="bs-card bs-mtop">
           <div>
@@ -251,7 +216,6 @@ const RIVALS: { name: string; tag: string; fresh?: boolean; text: string; fact: 
 export function CompetitorScreen() {
   return (
     <div className="bs bs-competitor">
-      <Tabs on="competitor" />
       <div className="bs-body">
         <div className="bs-find">
           <span>
@@ -304,13 +268,6 @@ export function CompetitorScreen() {
 }
 
 /* ---------------------------------------------------------------- Strategy */
-const STATE: [string, string, string][] = [
-  ["/brains/brand.svg", "#b489d1", "Brand"],
-  ["/brains/customer.svg", "#0756e7", "Audience"],
-  ["/brains/competitor.svg", "#ee3445", "Competitors"],
-  ["/brains/market.svg", "#fe7032", "Market"],
-];
-
 const THEMES: [string, string, string, string][] = [
   ["Missed Enquiries", "30%", "#22e55a", "Show where calls, forms and follow-up break down, and how connected systems close the gaps."],
   ["Websites That Work", "30%", "#34d672", "Explain how local visibility, page speed and easy estimate requests help people find you."],
@@ -327,41 +284,7 @@ const CHANNELS: [string, string, string, string[]][] = [
 export function StrategyScreen() {
   return (
     <div className="bs bs-strategy">
-      <Tabs on="strategy" />
 
-      {/* phase 1: the four brains hand over what they know */}
-      <div className="bs-st-a">
-        <div className="bs-st-cards">
-          {STATE.map(([src, c, label], i) => (
-            <div key={label} className="bs-st-card" style={{ "--d": `${i * 0.18}s` } as React.CSSProperties}>
-              <i style={{ background: c, maskImage: `url(${src})`, WebkitMaskImage: `url(${src})` }} />
-              <b>{label}</b>
-              {label === "Market" ? (
-                <span className="st">
-                  <s>Empty</s>
-                  <u>Ready</u>
-                </span>
-              ) : (
-                <span className="st ok">Ready</span>
-              )}
-            </div>
-          ))}
-        </div>
-        <div className="bs-confetti" aria-hidden="true">
-          {Array.from({ length: 14 }).map((_, i) => (
-            <i key={i} style={{ "--a": `${(i / 14) * 180 - 90}deg`, "--k": i, background: STATE[i % 4][1] } as React.CSSProperties} />
-          ))}
-        </div>
-        <div className="bs-st-write">
-          <div className="bs-st-orb">
-            <FourMark />
-          </div>
-          <b>Writing your strategy…</b>
-          <small>About a minute.</small>
-        </div>
-      </div>
-
-      {/* phase 2: the strategy */}
       <div className="bs-st-b">
         <div className="bs-st-scroll">
           <div className="bs-st-bar">

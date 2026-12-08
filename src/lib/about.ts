@@ -83,7 +83,7 @@ export const AUDIENCES = [
     cta: { label: "See agency plan", href: "/pricing" },
   },
   {
-    title: "In-house marketing teams",
+    title: "Businesses",
     body: "A shared workspace that keeps strategy, drafts and approvals in one place for the whole team.",
     cta: { label: "Compare tools", href: "/compare" },
   },
@@ -123,7 +123,9 @@ export const FOUNDERS: Founder[] = [
     photo: "/about/zain-new.webp",
     photoSize: 400,
     accent: "#cbe960",
-    bio: ["AI and machine learning engineer and product builder. Zain founded Mellox to build the marketing intelligence layer for the AI era."],
+    bio: [
+      "AI and machine learning engineer and product builder. Zain founded Mellox to build the marketing intelligence layer for the AI era, and leads the company's vision, product direction and partnerships.",
+    ],
     // These point at the Mellox company accounts until Zain's own profile addresses are added. GitHub has no address yet.
     socials: [
       { kind: "linkedin", href: "https://www.linkedin.com/company/mellox/" },
@@ -132,6 +134,7 @@ export const FOUNDERS: Founder[] = [
       { kind: "youtube", href: "https://www.youtube.com/channel/UCUc41UqAxB9j4JZRqpqrETQ" },
       { kind: "tiktok", href: "https://www.tiktok.com/@mellox.ai" },
       { kind: "facebook", href: "https://www.facebook.com/melloxai" },
+      { kind: "web", href: "https://mellox.ai" },
       { kind: "github" },
     ],
     awards: [
@@ -153,6 +156,7 @@ export const FOUNDERS: Founder[] = [
     ],
     socials: [
       { kind: "linkedin", href: "https://www.linkedin.com/in/uncodedumar/" },
+      { kind: "instagram", href: "https://www.instagram.com/umar.dominus/" },
       { kind: "web", href: "https://www.antrosys.com" },
     ],
     awards: [

@@ -33,7 +33,7 @@ import {
 } from "lucide-react";
 import { MATRIX, MATRIX_COLUMNS, type Cell } from "./pricing-matrix";
 
-// Content for the product pages at /features/<slug>.
+// The detailed features shown on /features (each one has the anchor /features#<slug>).
 // Everything here is grounded in what the site already says (pricing, docs, about). Plan tables read from the pricing
 // matrix, so limits stay in sync with /pricing automatically.
 

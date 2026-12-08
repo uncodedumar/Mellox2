@@ -29,7 +29,6 @@ export default function WhatsNew({
           label="What's new"
           title={title}
           blurb={blurb}
-          wide
         />
         <div className="wn-grid">
           {WHATS_NEW.map((n, i) => {

@@ -63,12 +63,12 @@ const GROUPS = [
   { label: "Grow", y: 547 },
 ];
 
-const POPULAR: { t: string; s: string; img: string; isNew?: boolean; hl?: string }[] = [
+const POPULAR: { t: string; s: string; img: string; isNew?: boolean }[] = [
   { t: "Creator video", s: "A creator talks up your product", img: "creator" },
   { t: "Product video", s: "Your product, animated", img: "product" },
-  { t: "Animate", s: "Turn pictures into videos", img: "animate", isNew: true, hl: "am-hl-anim" },
+  { t: "Animate", s: "Turn pictures into videos", img: "animate", isNew: true },
   { t: "Your clips", s: "Footage in, video out", img: "clips", isNew: true },
-  { t: "Carousel", s: "Swipe-through story", img: "carousel", hl: "am-hl-carousel" },
+  { t: "Carousel", s: "Swipe-through story", img: "carousel" },
   { t: "Blog ideas", s: "Topics to write", img: "blog" },
 ];
 
@@ -108,7 +108,7 @@ export default function AppMock() {
         {NAV.map((n) => {
           const Icon = n.icon;
           return (
-            <div key={n.label} className={`am-nav${n.on ? " is-on" : ""}${n.label === "Campaigns" ? " am-hl-camp" : ""}`} style={{ top: n.y - 15.5 }}>
+            <div key={n.label} className={`am-nav${n.on ? " is-on" : ""}`} style={{ top: n.y - 15.5 }}>
               <Icon size={15} strokeWidth={1.7} />
               <span>{n.label}</span>
               {typeof n.badge === "number" && <i className="am-count">{n.badge}</i>}
@@ -236,7 +236,7 @@ export default function AppMock() {
         </div>
         <div className="am-grid">
           {POPULAR.map((p) => (
-            <div key={p.t} className={`am-tile${p.hl ? ` ${p.hl}` : ""}`}>
+            <div key={p.t} className="am-tile">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/Home/app/${p.img}.png`} alt="" width={46} height={46} />
               <div>
@@ -297,7 +297,7 @@ export default function AppMock() {
           </b>
         </div>
 
-        <div className="am-create am-hl-create">
+        <div className="am-create">
           <i>
             <Plus size={18} />
           </i>
@@ -392,23 +392,6 @@ export default function AppMock() {
           </div>
         </article>
       </aside>
-
-      {/* live cursors: collaborators roaming the app and clicking around */}
-      {(
-        [
-          ["a", "Mox"],
-          ["b", "Maya"],
-          ["c", "Sam"],
-        ] as const
-      ).map(([k, name]) => (
-        <span key={k} className={`am-cur am-cur-${k}`}>
-          <i />
-          <svg viewBox="0 0 20 24" aria-hidden="true">
-            <path d="M3 2l12 8.4-5.4 1.1 3.2 6.5-2.7 1.3-3.2-6.5L3 16.2z" fill="var(--c)" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
-          </svg>
-          <em>{name}</em>
-        </span>
-      ))}
     </div>
   );
 }

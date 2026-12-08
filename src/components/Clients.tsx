@@ -52,11 +52,13 @@ function Marquee({ items }: { items: Logo[] }) {
   );
 }
 
-/** "Trusted by": a small centred label over one slow, borderless strip of logos that fades out at both edges. */
+/** "Trusted by": a pill label on a hairline, over one slow strip of logos that fades out at both edges, then a hairline. */
 export default function Clients() {
   return (
     <section aria-label="Trusted by" className="cl relative z-20">
-      <p className="cl-label">Trusted by</p>
+      <div className="cl-head">
+        <p className="cl-label">Trusted by brands and growing teams</p>
+      </div>
       <div className="cl-rows">
         <Marquee items={logos} />
       </div>

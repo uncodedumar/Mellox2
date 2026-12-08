@@ -7,7 +7,8 @@
 .pt-head p { max-width: 30rem; margin: 18px auto 0; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.55; color: var(--mut); text-wrap: balance; }
 
 /* one pinned stage: the cards are stacked inside it and moved by ProductTabs; the track gives the scrolling distance */
-.pt-track { max-width: 1240px; margin: clamp(32px, 5vw, 60px) auto 0; }
+/* wider on big screens, but never so wide that a whole card no longer fits the window height */
+.pt-track { max-width: max(1240px, min(1680px, calc((100svh - 130px) * 2.05))); margin: clamp(32px, 5vw, 60px) auto 0; }
 .pt-sticky { position: relative; aspect-ratio: 2.05; }
 .pt-track.is-live .pt-sticky { position: sticky; top: 90px; }
 .pt-panel { position: absolute; inset: 0; overflow: hidden; border-radius: 36px; background: linear-gradient(135deg, var(--from), var(--to)); transform-origin: 50% 0; will-change: transform; backface-visibility: hidden; box-shadow: 0 -18px 40px -26px rgb(13 17 20 / 0.35), 0 30px 60px -36px rgb(13 17 20 / 0.4), 0 0 0 1px rgb(255 255 255 / 0.6); }
@@ -217,4 +218,22 @@
 @media (prefers-reduced-motion: reduce) {
   .pt-panel { transform: none !important; } .pt-shade { display: none; }
   .ps *, .ps { animation: none !important; }
+}
+
+/* ---------- brighter colour pass ---------- */
+.pt { --mut: rgb(13 17 20 / 0.72); background: linear-gradient(180deg, #ffffff 0, #effbd6 22%, #def8e9 62%, #ffffff 100%); }
+.pt-hi { background: linear-gradient(90deg, #16a34a, #06b6d4 60%, #2563eb); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pt-head p { color: rgb(13 17 20 / 0.7); }
+.pt-panel { box-shadow: 0 -18px 40px -26px rgb(13 17 20 / 0.3), 0 30px 60px -30px rgb(13 17 20 / 0.4), 0 0 0 2px rgb(255 255 255 / 0.85); }
+.pt-copy p { color: rgb(13 17 20 / 0.75); }
+.pt-cta { background: linear-gradient(180deg, #1d2328, #050607); box-shadow: 0 16px 30px -14px rgb(13 17 20 / 0.75), 0 0 0 4px rgb(255 255 255 / 0.55); }
+/* the app screens inside the cards: fresher whites with livelier glows */
+.ps { background: radial-gradient(46% 28% at 100% 0%, rgb(190 240 70 / 0.65), transparent 72%), radial-gradient(46% 28% at 0% 100%, rgb(90 230 190 / 0.5), transparent 72%), #fbfffd; }
+.ps-area { background: rgb(190 245 210 / 0.8); }
+.ps-ghost-scale, .pt-ghost-scale { filter: saturate(1.05); }
+
+@media (min-width: 1600px) {
+  .pt-copy { width: min(32%, 460px); }
+  .pt-copy h3 { font-size: 3rem; }
+  .pt-copy p { font-size: 19px; }
 }

@@ -3,11 +3,15 @@
 import { Check, Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { useId, useState } from "react";
-import { HOME_FAQS as ITEMS } from "@/lib/faqs";
+import { HOME_FAQS } from "@/lib/faqs";
+import type { Faq } from "@/lib/faqs";
 import "./faq-split.css";
 
 /** Questions and answers in two columns: the heading and a "still have questions" card on the left, the accordion on the right. */
-export default function FaqSplit() {
+export default function FaqSplit({
+  items: ITEMS = HOME_FAQS,
+  blurb = "Find quick answers to common questions about Mellox, how it works and how pricing runs.",
+}: { items?: Faq[]; blurb?: string } = {}) {
   const base = useId();
   const [open, setOpen] = useState<number | null>(0);
 
@@ -16,7 +20,7 @@ export default function FaqSplit() {
       <div className="fq-inner">
         <div className="fq-side">
           <h2 id="fq-title">Frequently asked questions</h2>
-          <p>Find quick answers to common questions about Mellox, how it works and how pricing runs.</p>
+          <p>{blurb}</p>
 
           <div className="fq-card">
             <div className="fq-faces" aria-hidden="true">

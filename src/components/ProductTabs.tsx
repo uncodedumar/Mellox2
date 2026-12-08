@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { prefersStaticMotion } from "@/lib/motion";
+import FloatCursors, { MOX_GREEN } from "./FloatCursors";
 import { AnalyticsScreen, CalendarScreen, CampaignsScreen, InspoScreen, VisibilityScreen } from "./ProductScreens";
 import "./product-tabs.css";
 
@@ -10,8 +11,8 @@ const CARDS = [
     key: "calendar",
     title: "Plan a month in one click",
     text: "Pick how long and where to post. Mox fills your calendar with drafts you approve.",
-    from: "#e8f4ec",
-    to: "#d9f3e4",
+    from: "#b4f59a",
+    to: "#4fdcc0",
     Screen: CalendarScreen,
     h: 520,
   },
@@ -19,8 +20,8 @@ const CARDS = [
     key: "campaigns",
     title: "Launches, events and seasons",
     text: "Mox suggests campaigns from your calendar and goal, then plans every post.",
-    from: "#fde9d6",
-    to: "#f1f4c6",
+    from: "#ffb877",
+    to: "#ffe45c",
     Screen: CampaignsScreen,
     h: 640,
   },
@@ -28,8 +29,8 @@ const CARDS = [
     key: "analytics",
     title: "See what is working",
     text: "Social, ads, website and search in one view, with what changed since last time.",
-    from: "#d9ecf7",
-    to: "#e1f5e2",
+    from: "#72cdfb",
+    to: "#8cf0a6",
     Screen: AnalyticsScreen,
     h: 640,
   },
@@ -37,8 +38,8 @@ const CARDS = [
     key: "inspo",
     title: "Teach Mox your look",
     text: "Pick the video and post styles you like, and every draft follows them.",
-    from: "#ece3f7",
-    to: "#e4f2d4",
+    from: "#c2a3ff",
+    to: "#ff9fd2",
     Screen: InspoScreen,
     h: 640,
   },
@@ -46,8 +47,8 @@ const CARDS = [
     key: "search",
     title: "Get found by AI",
     text: "See how ChatGPT, Claude and Perplexity read your site, then fix what blocks them.",
-    from: "#d3f4e2",
-    to: "#edf6c4",
+    from: "#5fe8b4",
+    to: "#fde24a",
     Screen: VisibilityScreen,
     h: 620,
   },
@@ -169,7 +170,9 @@ export default function ProductTabs() {
           <Sparkle />
           One app
         </span>
-        <h2 id="pt-title">Everything you need to grow, in one place.</h2>
+        <h2 id="pt-title">
+          Everything you need to grow, <span className="pt-hi">in one place.</span>
+        </h2>
         <p>Plan, publish and measure, with Mox doing the work.</p>
       </div>
 
@@ -206,6 +209,7 @@ export default function ProductTabs() {
                   <div className="pt-scale" style={{ height: t.h }}>
                     <Screen />
                   </div>
+                  <FloatCursors items={[{ name: "Mox", color: MOX_GREEN, path: ((i % 3) + 1) as 1 | 2 | 3, delay: -i * 5 }]} />
                 </div>
               </div>
             );
